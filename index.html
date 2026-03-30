@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telegram Chat Review - 23.03-30.03.2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0f0f1a;color:#e0e0e0;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a1a2e 0%,#0f3460 100%);padding:32px 24px;text-align:center;border-bottom:2px solid #16213e}
+.header h1{font-size:24px;font-weight:700;color:#fff;margin-bottom:8px}
+.header .period{color:#8892b0;font-size:14px;margin-bottom:16px}
+.stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:16px}
+.stat{text-align:center}
+.stat .num{font-size:28px;font-weight:700;color:#64ffda}
+.stat .label{font-size:12px;color:#8892b0;text-transform:uppercase;letter-spacing:1px}
+.stat.urgent .num{color:#ff6b6b}
+.progress-wrap{max-width:400px;margin:0 auto}
+.progress-bar{background:#1a1a2e;border-radius:10px;height:8px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#64ffda,#48bb78);height:100%;transition:width .3s;border-radius:10px}
+.progress-text{font-size:12px;color:#8892b0;margin-top:4px;text-align:right}
+.filters{padding:12px 24px;background:#16213e;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #1a1a2e}
+.filter-btn{padding:6px 14px;border-radius:16px;border:1px solid #2a2a4a;background:transparent;color:#8892b0;cursor:pointer;font-size:13px;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{background:#0f3460;color:#64ffda;border-color:#64ffda}
+.container{max-width:900px;margin:0 auto;padding:24px 16px}
+.section{margin-bottom:32px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #2a2a4a}
+.avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#fff;flex-shrink:0}
+.section-title{font-size:18px;font-weight:600;color:#ccd6f6}
+.section-count{font-size:13px;color:#8892b0;margin-left:auto}
+.card{background:#1a1a2e;border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid #2a2a4a;transition:all .2s}
+.card:hover{border-color:#3a3a5a}
+.card.done{opacity:.45}
+.card.done .card-title{text-decoration:line-through}
+.card-top{display:flex;align-items:flex-start;gap:12px}
+.card-check{width:20px;height:20px;border-radius:4px;border:2px solid #4a4a6a;cursor:pointer;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.card-check:hover{border-color:#64ffda}
+.card-check.checked{background:#64ffda;border-color:#64ffda}
+.card-check.checked::after{content:'✓';color:#0f0f1a;font-size:14px;font-weight:700}
+.card-body{flex:1;min-width:0}
+.card-title{font-size:15px;font-weight:600;color:#ccd6f6;margin-bottom:6px;line-height:1.4}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.badge{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge.high{background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b44}
+.badge.medium{background:#ffd93d22;color:#ffd93d;border:1px solid #ffd93d44}
+.badge.low{background:#64ffda22;color:#64ffda;border:1px solid #64ffda44}
+.badge.task{background:#7c3aed22;color:#a78bfa;border:1px solid #7c3aed44}
+.badge.important{background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b44}
+.badge.info{background:#3b82f622;color:#60a5fa;border:1px solid #3b82f644}
+.badge.src{background:#1a1a2e;color:#8892b0;border:1px solid #2a2a4a}
+.card-desc{font-size:13px;color:#8892b0;line-height:1.5}
+.context-toggle{font-size:12px;color:#64ffda;cursor:pointer;margin-top:8px;display:inline-block}
+.context-toggle:hover{text-decoration:underline}
+.context-box{display:none;margin-top:8px;padding:10px;background:#0f0f1a;border-radius:8px;font-size:12px;color:#6a7490;line-height:1.6;border:1px solid #2a2a4a}
+.context-box.open{display:block}
+.context-box q{display:block;padding-left:10px;border-left:2px solid #2a2a4a;margin:4px 0;font-style:italic}
+.reset-btn{display:block;margin:32px auto;padding:10px 24px;background:transparent;border:1px solid #ff6b6b44;color:#ff6b6b;border-radius:8px;cursor:pointer;font-size:13px}
+.reset-btn:hover{background:#ff6b6b22}
+.hidden{display:none!important}
+@media(max-width:600px){.stats{gap:16px}.stat .num{font-size:22px}.container{padding:16px 8px}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Обзор чатов Telegram</h1>
+  <div class="period">23 марта - 30 марта 2026 (168 часов)</div>
+  <div class="stats">
+    <div class="stat"><div class="num" id="total-count">0</div><div class="label">Всего</div></div>
+    <div class="stat"><div class="num" id="done-count">0</div><div class="label">Выполнено</div></div>
+    <div class="stat urgent"><div class="num" id="urgent-count">0</div><div class="label">Срочных</div></div>
+    <div class="stat"><div class="num" id="info-count">0</div><div class="label">Информация</div></div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">0% выполнено</div>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">Все</button>
+  <button class="filter-btn" data-filter="task">Задачи</button>
+  <button class="filter-btn" data-filter="important">Важное</button>
+  <button class="filter-btn" data-filter="info">Информация</button>
+  <button class="filter-btn" data-filter="high">Срочные</button>
+  <button class="filter-btn" data-filter="chat-geo">Гео</button>
+  <button class="filter-btn" data-filter="chat-mfo">МФО Рабочая</button>
+  <button class="filter-btn" data-filter="chat-adriana">Адриана</button>
+  <button class="filter-btn" data-filter="chat-sasha">Александр</button>
+  <button class="filter-btn" data-filter="chat-partners">Партнёры</button>
+</div>
+
+<div class="container" id="content">
+
+<!-- СЕКЦИЯ: Гео (@danielspe) -->
+<div class="section" data-section="chat-geo">
+  <div class="section-header">
+    <div class="avatar" style="background:linear-gradient(135deg,#0f3460,#533483)">Г</div>
+    <div class="section-title">Гео (@danielspe)</div>
+    <div class="section-count">Личные сообщения</div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="high" data-chat="chat-geo" id="c1">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c1')"></div>
+      <div class="card-body">
+        <div class="card-title">Бэклог - причесать, карточки задач по шаблону, защита</div>
+        <div class="badges"><span class="badge high">Высокий</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Разделить бэклог на 4 листа (разработка, анализ, интеграции, партнёры). На каждую задачу - карточка в трекере по шаблону с бизнес-целью, рисками, критериями приёмки. Подготовить защиту задач.</div>
+        <span class="context-toggle" onclick="toggleCtx(this)">Контекст из чата ▼</span>
+        <div class="context-box"><q>чёт ничего по беклогу не готово</q><q>обсуждали что он разделится на 4 листа, на каждую задачу будет ссылка с карточкой</q><q>задач с пустыми описаниями точно не может быть в списке</q><q>Есть шаблон карточки по задаче, она должна быть оформлена по шаблону</q></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="high" data-chat="chat-geo" id="c2">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c2')"></div>
+      <div class="card-body">
+        <div class="card-title">Флоу запуска партнёра и выкатки фичей - схема в Фигме</div>
+        <div class="badges"><span class="badge high">Высокий</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Последовательная схема процесса запуска партнёра и выкатки фичей по шагам в Фигме. Обсуждалось на звонке, но не сделано. Клод может транскрибировать запись и выдать готовую схему.</div>
+        <span class="context-toggle" onclick="toggleCtx(this)">Контекст из чата ▼</span>
+        <div class="context-box"><q>мы в прошлый пн с адрианой звонок собирали и обсуждали что вы вернётесь с флоу запуска партнёра и флоу выкатки фичей</q><q>это в фигме ложится</q><q>Клод собрал схему всего процесса от и до на основе нашего звонка за 20 минут</q></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="high" data-chat="chat-geo" id="c3">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c3')"></div>
+      <div class="card-body">
+        <div class="card-title">Ежедневно проверять отчёты и писать статусы по всем партнёрам</div>
+        <div class="badges"><span class="badge high">Высокий</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Каждый день проверять лендинги во фрейме, проверять отчёты по выдачам, писать в чаты партнёров статусы. Использовать MCP и Claude для автоматизации. Делать массово - всем разом, а не по одному.</div>
+        <span class="context-toggle" onclick="toggleCtx(this)">Контекст из чата ▼</span>
+        <div class="context-box"><q>Просто возьми и всем разом напиши. Когда отдельно пишешь весь день на это отвлекаешься</q><q>это всё можно с моими MCP до телеги автоматизировать, собирать все данные и класть это в таблицы и трекер</q><q>ещё один пример того как не следишь за партнёрами</q></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="high" data-chat="chat-geo" id="c3a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c3a')"></div>
+      <div class="card-body">
+        <div class="card-title">Изучить insapp-team-process и дать корректировки</div>
+        <div class="badges"><span class="badge high">Высокий</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Изучить документ по процессам: <a href="https://engwatch.github.io/insapp-team-process/" style="color:#64ffda">insapp-team-process</a>. Дать корректировки если есть. Использовать как основу для работы.</div>
+        <span class="context-toggle" onclick="toggleCtx(this)">Контекст из чата ▼</span>
+        <div class="context-box"><q>@ko1tsovaa @Gurkinn Нужно изучить, желательно прямо сейчас и дать мне корректировки если есть</q></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-geo" id="c4">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c4')"></div>
+      <div class="card-body">
+        <div class="card-title">Добавить колонки "Внутренний статус" и "Внешний статус" + "Договор" в Backlog</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">В таблице Backlog добавить колонки статусов. Договор - отдельная колонка (не блокирует разработку, но блокирует запуск). Заполнить по всем партнёрам.</div>
+        <span class="context-toggle" onclick="toggleCtx(this)">Контекст из чата ▼</span>
+        <div class="context-box"><q>По внешним статусом договор тянет на отдельную колонку</q><q>Не блокирует разработку, но блокирует запуск</q></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-geo" id="c5">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c5')"></div>
+      <div class="card-body">
+        <div class="card-title">Баннеры СДЭК - доработка дизайна (красный/зелёный, яркий)</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Баннер должен быть ярким, красным, чтобы выделялся. Гео накидал в Фигме структуру. Алина доработает цвета и выравнивание. Также наклейки/подголовники для 800 машин - уточнить формат у типографии.</div>
+        <span class="context-toggle" onclick="toggleCtx(this)">Контекст из чата ▼</span>
+        <div class="context-box"><q>Его надо прям красным делать ярким</q><q>слева непонятно вообще что это баннер</q><q>накидал, она уже пусть там всё отравняет и цвета подберёт</q></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-geo" id="c5a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c5a')"></div>
+      <div class="card-body">
+        <div class="card-title">Текстовки для партнёров - использовать шаблон delivery-менеджера</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Все сообщения партнёрам писать по шаблону: "На связи ваш delivery-менеджер Василий Гуркин", структурированно (Что готово / Что в работе / Следующие шаги). Промпт для Claude дан Гео.</div>
+        <span class="context-toggle" onclick="toggleCtx(this)">Контекст из чата ▼</span>
+        <div class="context-box"><q>ОТПРАВЬ КАК Я ПРИСЛАЛ</q><q>и используй это как шаблон далее</q><q>Ты - копирайтер для B2B-коммуникаций в финтехе...</q></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="important" data-priority="medium" data-chat="chat-geo" id="c6">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c6')"></div>
+      <div class="card-body">
+        <div class="card-title">Итоги встречи 24.03 - изучить</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge important">Важное</span></div>
+        <div class="card-desc"><a href="https://engwatch.github.io/insapp-meeting-2026-03-24/" style="color:#64ffda">Итоги встречи</a> - пароль 0903. Изучить и применять.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="important" data-priority="medium" data-chat="chat-geo" id="c6b">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c6b')"></div>
+      <div class="card-body">
+        <div class="card-title">Система самообучения Claude Code - использовать</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge important">Важное</span></div>
+        <div class="card-desc">Гео опубликовал систему самообучения Claude: журналирование, навыки, долгосрочная память. <a href="https://github.com/engwatch/insapp-skills/tree/main/gui" style="color:#64ffda">GitHub</a>. Рекомендовано всем менеджерам.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СЕКЦИЯ: МФО Рабочая группа -->
+<div class="section" data-section="chat-mfo">
+  <div class="section-header">
+    <div class="avatar" style="background:linear-gradient(135deg,#e94560,#533483)">М</div>
+    <div class="section-title">МФО Рабочая группа</div>
+    <div class="section-count">Групповой чат</div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="high" data-chat="chat-mfo" id="c7">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c7')"></div>
+      <div class="card-body">
+        <div class="card-title">Встреча с Финуслугами - вт 31.03 в 11:00</div>
+        <div class="badges"><span class="badge high">Высокий</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Созвон с Финуслугами (Nikaletta, Дмитрий Рябов). Обсудить план работы на конец марта - апрель, зависшие моменты. Создать встречу в календаре, отправить ссылку. Почты: Nikaletta.kandiletu@moex.com, dmitriy.ryabov@moex.com</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-mfo" id="c8">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c8')"></div>
+      <div class="card-body">
+        <div class="card-title">Список лендосов с баннером/формой КЦ/калькулятором для Саши</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Саша просил список партнёров где не просто рефвитрина. Баннер: gpb.insapp.ru, ba-dolinsk-m.insapp.ru, mts.insapp.ru. Остальные - реф. Конфиг витрины катится на всех.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-mfo" id="c8a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c8a')"></div>
+      <div class="card-body">
+        <div class="card-title">Добавить заведение КВ в чеклист создания партнёра</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Между ключом и вёрсткой. Адриана предложила.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="important" data-priority="medium" data-chat="chat-mfo" id="c9">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c9')"></div>
+      <div class="card-body">
+        <div class="card-title">Релиз на прод - INS-3030, INS-3025, INS-2387, INS-3044 + фронт</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge important">Важное</span></div>
+        <div class="card-desc">Саша и Иван выкатили: конфиг витрины на бек, фиксация показов реф.офферов, серверный трекинг этапов, настройка карточек МТС-Банка, фронт-задачи (убрать SelectExternalOffer, трекинг, SetStatusWidgetDisplayed). Протестировано - ОК.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="important" data-priority="medium" data-chat="chat-mfo" id="c9a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c9a')"></div>
+      <div class="card-body">
+        <div class="card-title">Итоги встречи 18.03 - Finbridge интеграция</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge important">Важное</span></div>
+        <div class="card-desc">Finbridge должен возвращать финальное решение с суммой. Нужен флаг идентификации клиента (через ОФП/банк) для снятия ограничения 30 тыс. С апреля 2027 это становится обязательным.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-mfo" id="c9b">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c9b')"></div>
+      <div class="card-body">
+        <div class="card-title">Банк Левобережный - с 18.03 ноль, Q2 возобновят обсуждение</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span></div>
+        <div class="card-desc">Саша Ларин поправил в файле. Планируют возобновить обсуждение в конце Q2.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СЕКЦИЯ: Адриана (@ko1tsovaa) -->
+<div class="section" data-section="chat-adriana">
+  <div class="section-header">
+    <div class="avatar" style="background:linear-gradient(135deg,#e94560,#f59e0b)">А</div>
+    <div class="section-title">Адриана (@ko1tsovaa)</div>
+    <div class="section-count">Личные сообщения</div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-adriana" id="c10">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c10')"></div>
+      <div class="card-body">
+        <div class="card-title">Дизайн НЭП - агентский виджет + страница nep.insapp.ru</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Дизайн для агентского виджета НЭП + экран копирования ссылки + кнопка "назад". Ресурс партнёра: el-polis.ru. Тестовый стенд готов к 31.03-01.04.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-adriana" id="c11">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c11')"></div>
+      <div class="card-body">
+        <div class="card-title">Анализ Локо - вопросы по полям (email, дата рег., платежи по кредитам)</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">INS-3105. Локо ответили: email не обязательный (90% фейков), дата рег. по адресу есть, ежемесячные платежи - не смогут. Встреча перенесена на среду (Адриане нужно время). Почта: Apetushkova@lockobank.ru</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-adriana" id="c12">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c12')"></div>
+      <div class="card-body">
+        <div class="card-title">Анализ CPA-сетей конкурентов</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Изучить решения конкурентов по конструктору витрин, выявить удачные практики и узкие места. Задача в трекере пока нет (Адриана закрывала старую, нужна новая).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-adriana" id="c12a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c12a')"></div>
+      <div class="card-body">
+        <div class="card-title">INS-2814 - задача забыта, статус не менялся месяц</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Адриана напомнила. Статус в задаче не обновлялся месяц. Нужно проверить и актуализировать.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-adriana" id="c12b">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c12b')"></div>
+      <div class="card-body">
+        <div class="card-title">Домены теперь без Тарасова - через Хлопова</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span></div>
+        <div class="card-desc">Заведение доменов теперь через Хлопова. Следующий этап - инструкция для самостоятельного заведения. Ключ + домен = намного быстрее запуск партнёров.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СЕКЦИЯ: Александр (@async_await) -->
+<div class="section" data-section="chat-sasha">
+  <div class="section-header">
+    <div class="avatar" style="background:linear-gradient(135deg,#48bb78,#0f3460)">С</div>
+    <div class="section-title">Александр (@async_await)</div>
+    <div class="section-count">Личные сообщения</div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-sasha" id="c13">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c13')"></div>
+      <div class="card-body">
+        <div class="card-title">А-деньги - добавить external product id в постбек</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">При перетекании клиента (хотел кредитную линию, получил PDL) нужно получать id финального продукта. Согласовано: передаём и click_id и external product id.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-sasha" id="c13a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c13a')"></div>
+      <div class="card-body">
+        <div class="card-title">Конфиг витрины на всех партнёрах в тесте</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span></div>
+        <div class="card-desc">Конфиг накатан на всех с заведённой КВ. Нужно раскатать на всех в тесте для тестовых стендов (test-ftr, test-sdek и т.д.). Баг: на test-mani и локо/тбанке разное поведение FAQ.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-sasha" id="c14">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c14')"></div>
+      <div class="card-body">
+        <div class="card-title">Редаш - данные в ClickHouse к концу апреля</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span></div>
+        <div class="card-desc">Отчёты по фин.продуктам будут доступны. Саша сообщит на неделе когда все данные будут в ClickHouse.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-sasha" id="c14a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c14a')"></div>
+      <div class="card-body">
+        <div class="card-title">Playwright хранит сессии - инструкция в гите</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span></div>
+        <div class="card-desc">Один раз логинишься - навсегда. Не нужно каждый раз входить в Яндекс/Google. <a href="https://git.insapp.pro/KlimovS/insapp-claude-skills/-/blob/main/guides/playwright-persistent-session/README.md" style="color:#64ffda">Инструкция</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СЕКЦИЯ: Партнёры -->
+<div class="section" data-section="chat-partners">
+  <div class="section-header">
+    <div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#e94560)">П</div>
+    <div class="section-title">Партнёры</div>
+    <div class="section-count">Внешние коммуникации</div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="high" data-chat="chat-partners" id="c15">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c15')"></div>
+      <div class="card-body">
+        <div class="card-title">МТС-Банк - регресс идёт, запуск 30.03</div>
+        <div class="badges"><span class="badge high">Высокий</span><span class="badge task">Задача</span><span class="badge src">МТС-Банк</span></div>
+        <div class="card-desc">Все предрелизные пункты закрыты: дизайн, заголовки, тестовые домены убраны. Регрессионное тестирование идёт на mtsdengi-test.mbrd.ru. Продовый домен не работает из-за заголовков на тесте - это ожидаемо. Если не успеют сегодня-завтра - запуск ещё на неделю.</div>
+        <span class="context-toggle" onclick="toggleCtx(this)">Контекст из чата ▼</span>
+        <div class="context-box"><q>у нас сегодня начался регресс, все по плану 30 числа пока что</q><q>из-за особенностей нашего релизного цикла, если не успеем сегодня-завтра это протестировать, то запуск еще на неделю переедет</q></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="important" data-priority="medium" data-chat="chat-partners" id="c16">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c16')"></div>
+      <div class="card-body">
+        <div class="card-title">Finbridge (ДС) - компенсация ~58к, система восстановилась</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge important">Важное</span><span class="badge src">Finbridge</span></div>
+        <div class="card-desc">Падение выдач 21-24.03 из-за ФМС. Компенсация 58к округлённо - суммой к расчёту за март. Выдачи восстановились (3/день). Постбек ApplicationSubmitted для ДС добавлен. Документы по ОСМ - подписать и отправить оригиналы в Ростов.</div>
+        <span class="context-toggle" onclick="toggleCtx(this)">Контекст из чата ▼</span>
+        <div class="context-box"><q>Это будет сумма заложенная + к основному расчёту по итогам марта</q><q>Были проблемы с ответами от сервиса ФМС</q><q>Мы готовы компенсировать ваши потери</q></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-partners" id="c16a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c16a')"></div>
+      <div class="card-body">
+        <div class="card-title">Finbridge - интеграция через ОФП, данные для скоринга</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span><span class="badge src">Finbridge</span></div>
+        <div class="card-desc">Илья прислал список полей для скоринга (ФИО, паспорт, телефон, email, и т.д.). Уточнить нужны ли данные о работе. При полной сделке через ОФП - нюансы. Ждём от Ильи подробности.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-partners" id="c17">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c17')"></div>
+      <div class="card-body">
+        <div class="card-title">Локо МФО - встреча на среду, анализ полей</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span><span class="badge src">Локо</span></div>
+        <div class="card-desc">Встреча перенесена (Адриане нужно время для согласования схемы). Локо ответили: email - не обязательный (90% фейки), дата рег. - есть, ежемесячные платежи - не смогут. КВ за февраль - бухгалтерия оплатит. Рекорд: 175к комиссии за 7 дней.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-partners" id="c18">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c18')"></div>
+      <div class="card-body">
+        <div class="card-title">А-деньги - ставки получены, обсуждение интеграции</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span><span class="badge src">А-деньги</span></div>
+        <div class="card-desc">Ставки: PDL 2600, SL 4000, NR 2000, IL 2600. Кредитная линия - редирект обратно к еком-партнёру после выдачи. По ставкам ответить во вторник. Сравнить с Финуслугами.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-partners" id="c19">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c19')"></div>
+      <div class="card-body">
+        <div class="card-title">НЭП - виджет тестовый к 31.03-01.04, ждём Диадок</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span><span class="badge src">НЭП</span></div>
+        <div class="card-desc">Агентский виджет протестирован. Приглашение в Диадок отправлено. Дизайн и страница nep.insapp.ru - в работе. Алексей (@AlMalichenko) подключен для ревью. Договор с правками по УСН - Сколково.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-partners" id="c19a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c19a')"></div>
+      <div class="card-body">
+        <div class="card-title">Полис812 - запуск ~15.04, договор согласован</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span><span class="badge src">Полис812</span></div>
+        <div class="card-desc">Договор с правками согласован, отправляем в ЭДО. Виджет в работе. Ориентировочная дата запуска 15.04.2026.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-partners" id="c19b">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c19b')"></div>
+      <div class="card-body">
+        <div class="card-title">СДЭК - лендинг готов, ждём баннеры и сигнал</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span><span class="badge src">СДЭК</span></div>
+        <div class="card-desc">Тестовый лендинг: test-cdek.insapp.ru. Прод готов к деплою. Баннеры в доработке у Алины. Ждём возвращения Павла из отпуска для фиксации даты старта.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-partners" id="c20">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c20')"></div>
+      <div class="card-body">
+        <div class="card-title">Штрафы ГИБДД - виджет готов, ждём обратную связь</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span><span class="badge src">Штрафы ГИБДД</span></div>
+        <div class="card-desc">ftr.insapp.ru - лендинг и домен на финальном тестировании. Almaz ответит позже по макетам и договору.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-partners" id="c21">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c21')"></div>
+      <div class="card-body">
+        <div class="card-title">GreenGo - офферы для нерезидентов добавлены, анонс</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span><span class="badge src">GreenGo</span></div>
+        <div class="card-desc">greengo.insapp.ru - убраны офферы резидентов, добавлены нерезиденты (Юкки, А-деньги, Гранат). Партнёр сделает анонс по своим пользователям.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-partners" id="c22">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c22')"></div>
+      <div class="card-body">
+        <div class="card-title">Goodway - типография, тестовые образцы</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span><span class="badge src">Goodway</span></div>
+        <div class="card-desc">Согласовываем с типографией форматы, в ближайшую неделю тестовые образцы. Формат: картонные подголовники для 800 машин.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-partners" id="c23">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c23')"></div>
+      <div class="card-body">
+        <div class="card-title">Долинск - кредитование на паузе, акт бухгалтерии</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span><span class="badge src">Долинск</span></div>
+        <div class="card-desc">Кредитование приостановлено, свежий отказной трафик передавать не могут. Вернутся при возобновлении. Акт - бухгалтерия обещала сегодня-завтра. Почта: s.maiorova@bankdolinsk.ru</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-partners" id="c24">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c24')"></div>
+      <div class="card-body">
+        <div class="card-title">Hippo - мало трафика, с 01.04 тест колл-центра</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span><span class="badge src">Hippo</span></div>
+        <div class="card-desc">До 22-го трафик шёл стабильно, выдач нет. Вчера трафик встал. С 1 апреля готовы поставить в тест колл-центр. Нужно больше трафика от партнёра.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-partners" id="c24a">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c24a')"></div>
+      <div class="card-body">
+        <div class="card-title">Финуслуги - изменения ставок</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span><span class="badge src">Финуслуги</span></div>
+        <div class="card-desc">CreditPlus 2400 (с 24.03), Срочно деньги 2720, Займер фикс 6400 (до 31.03), 495кредит 2000, OneClickMoney 6400 (>4000), Езаем 2240 (повторники 240). ДС с Финуслугами - подписать с 1 марта.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="task" data-priority="medium" data-chat="chat-partners" id="c24b">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c24b')"></div>
+      <div class="card-body">
+        <div class="card-title">Финуслуги - ЭДО: УПД к счету 39, письмо о реквизитах ВТБ</div>
+        <div class="badges"><span class="badge medium">Средний</span><span class="badge task">Задача</span><span class="badge src">Финуслуги</span></div>
+        <div class="card-desc">Направить УПД в ЭДО к счету 39 от 17.03. Направить письмо о принадлежности реквизитов банка ВТБ. Гео сказал: кидайте в ЭДО, @Gurkinn пропушит бухгалтерию.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-type="info" data-priority="low" data-chat="chat-partners" id="c25">
+    <div class="card-top">
+      <div class="card-check" onclick="toggle('c25')"></div>
+      <div class="card-body">
+        <div class="card-title">MoneyMan VIP - новые условия, цель "реактивация"</div>
+        <div class="badges"><span class="badge low">Низкий</span><span class="badge info">Информация</span><span class="badge src">MoneyMan</span></div>
+        <div class="card-desc">С 27.03 улучшены условия по реферальному офферу. Новая цель "реактивация" - выдача клиенту закрывшему займ 60+ дней назад. Изменена цель "повторная выдача".</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<button class="reset-btn" onclick="resetAll()">Сбросить все чекбоксы</button>
+
+<script>
+const KEY_PREFIX='chat-review-2026-03-23-';
+function toggle(id){
+  const card=document.getElementById(id);
+  const check=card.querySelector('.card-check');
+  const done=check.classList.toggle('checked');
+  card.classList.toggle('done',done);
+  localStorage.setItem(KEY_PREFIX+id,done?'1':'0');
+  updateStats();
+}
+function toggleCtx(el){
+  const box=el.nextElementSibling;
+  box.classList.toggle('open');
+  el.textContent=box.classList.contains('open')?'Контекст из чата ▲':'Контекст из чата ▼';
+}
+function updateStats(){
+  const cards=document.querySelectorAll('.card');
+  const total=cards.length;
+  let done=0,urgent=0,info=0;
+  cards.forEach(c=>{
+    if(c.querySelector('.card-check.checked'))done++;
+    if(c.dataset.priority==='high')urgent++;
+    if(c.dataset.type==='info')info++;
+  });
+  document.getElementById('total-count').textContent=total;
+  document.getElementById('done-count').textContent=done;
+  document.getElementById('urgent-count').textContent=urgent;
+  document.getElementById('info-count').textContent=info;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('progress-text').textContent=pct+'% выполнено';
+}
+function resetAll(){
+  if(!confirm('Сбросить все чекбоксы?'))return;
+  document.querySelectorAll('.card').forEach(c=>{
+    c.classList.remove('done');
+    c.querySelector('.card-check').classList.remove('checked');
+    localStorage.removeItem(KEY_PREFIX+c.id);
+  });
+  updateStats();
+}
+// Filters
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(c=>{
+      let show=true;
+      if(f==='task')show=c.dataset.type==='task';
+      else if(f==='important')show=c.dataset.type==='important';
+      else if(f==='info')show=c.dataset.type==='info';
+      else if(f==='high')show=c.dataset.priority==='high';
+      else if(f.startsWith('chat-'))show=c.dataset.chat===f;
+      c.classList.toggle('hidden',!show);
+    });
+    document.querySelectorAll('.section').forEach(s=>{
+      const vis=s.querySelectorAll('.card:not(.hidden)');
+      s.classList.toggle('hidden',vis.length===0);
+    });
+  });
+});
+// Restore state
+document.querySelectorAll('.card').forEach(c=>{
+  if(localStorage.getItem(KEY_PREFIX+c.id)==='1'){
+    c.classList.add('done');
+    c.querySelector('.card-check').classList.add('checked');
+  }
+});
+updateStats();
+</script>
+</body>
+</html>
